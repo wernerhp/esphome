@@ -186,7 +186,17 @@ text_sensor:
     service_uuid: '0000FE59-0000-1000-8000-00805F9B34FB'
     characteristic_uuid: '00000003-0000-1000-8000-00805F9B34FB'
 
+# ESPectre: Wi-Fi CSI motion detection. Uses the Wi-Fi link to the AP, so it
+# keeps the radio busy (ping traffic, power save off, AMPDU off). Keep the
+# ap: fallback above, and ping the device after every flash.
+espectre:
+
 binary_sensor:
+  # ESPectre motion (room-level disturbance, not location)
+  - platform: espectre
+    motion:
+      name: "Motion (CSI)"
+      id: espectre_motion
   # BLE Connection Status
   - platform: template
     name: "Grill Connected"
@@ -275,6 +285,27 @@ button:
           ESP_LOGW("DISCOVERY", "Discovery mode DISABLED");
 
 sensor:
+  # ESPectre movement score (0-1) and CSI health counters
+  - platform: espectre
+    movement:
+      name: "Movement Score (CSI)"
+      id: espectre_movement
+    diagnostics:
+      id: espectre_diagnostics
+      csi_accepted_rate:
+        name: "CSI Accepted Rate"
+      csi_missing_slot_rate:
+        name: "CSI Missing Slot Rate"
+      csi_occupancy:
+        name: "CSI Temporal Occupancy"
+      update_interval: 10s
+
+  # Wi-Fi RSSI to the access point (ESPectre does not report signal strength)
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    id: wifi_rssi
+    update_interval: 5s
+
   # RSSI from connected BLE client (not from advertisements)
   - platform: ble_client
     ble_client_id: grill_bt5
