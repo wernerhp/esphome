@@ -186,6 +186,15 @@ text_sensor:
     service_uuid: '0000FE59-0000-1000-8000-00805F9B34FB'
     characteristic_uuid: '00000003-0000-1000-8000-00805F9B34FB'
 
+# ESPectre is built into ESPHome from 2026.10. Earlier dashboards (2026.7.x)
+# load it as an external component. Pin a tag or commit once one is chosen.
+external_components:
+  - source:
+      type: git
+      url: https://github.com/francescopace/espectre
+      path: src/cpp/frontend/esphome/components
+    components: [espectre]
+
 # ESPectre: Wi-Fi CSI motion detection. Uses the Wi-Fi link to the AP, so it
 # keeps the radio busy (ping traffic, power save off, AMPDU off). Keep the
 # ap: fallback above, and ping the device after every flash.
